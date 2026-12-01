@@ -12,23 +12,23 @@
     "provision:agent": "tsx scripts/provision-agent.ts"
   },
   "dependencies": {
-    "@azure/ai-projects": "^2.9.0",
-    "@azure/cosmos": "^4.10.1",
-    "@azure/identity": "^4.14.0",
+    "@azure/ai-projects": "^2.11.0",
+    "@azure/cosmos": "^4.10.2",
+    "@azure/identity": "^4.14.1",
     "lucide-react": "^0.577.0",
-    "next": "^15.5.27",
+    "next": "^15.5.29",
     "openai": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.0.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.0.0",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.7",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^15.5.28",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.15",
     "typescript": "^5.0.0"
