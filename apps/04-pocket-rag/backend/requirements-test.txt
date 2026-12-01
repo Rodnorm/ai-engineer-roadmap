@@ -1,4 +1,4 @@
 -r requirements.txt
 
 # Explicit transport dependency for FastAPI's TestClient.
-httpx==0.28.1
+httpx==0.29.0

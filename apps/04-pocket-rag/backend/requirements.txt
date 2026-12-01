@@ -1,9 +1,9 @@
-python-dotenv==1.2.3
-fastapi==0.141.1
-uvicorn[standard]==0.53.0
-pydantic==2.13.5
-openai==3.15.0
-numpy==2.5.3
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+openai==3.60.0
+numpy==2.5.5
 pypdf==6.21.4
-python-multipart==0.0.32
+python-multipart==0.0.34
 defusedxml==0.7.1
