@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowDown, Code2, Layers, Users } from "lucide-react";
+import { ArrowDown, Award, Code2, ExternalLink, Layers, Users } from "lucide-react";
 import { getLocalizedPath, type Locale } from "@/lib/i18n";
-import { getPersonalContent } from "@/lib/personal-content";
+import { AI103_EXAM_URL, getPersonalContent } from "@/lib/personal-content";
 import { ContactCard } from "@/components/ContactCard";
 import { AIArchitectureHero } from "@/components/editorial/AIArchitectureHero";
 import { EditorialTicker } from "@/components/editorial/EditorialTicker";
@@ -37,6 +37,16 @@ export function HomePageView({ locale = "en" }: { locale?: Locale }) {
             <p className="text-lg sm:text-xl font-medium text-text-secondary font-mono tracking-tight">
               {text.role}
             </p>
+            <div className="pt-1">
+              <a
+                href="#certification"
+                aria-label={text.certification.heroBadgeAriaLabel}
+                className="inline-flex items-center gap-2 rounded-xs border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/60 transition-colors"
+              >
+                <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{text.certification.heroBadge}</span>
+              </a>
+            </div>
           </div>
 
           {/* Profile Skills List */}
@@ -105,6 +115,133 @@ export function HomePageView({ locale = "en" }: { locale?: Locale }) {
       <div id="selected-work">
         <SelectedWork locale={locale} />
       </div>
+
+      {/* Microsoft AI-103 Certification */}
+      <section
+        id="certification"
+        className="space-y-6 pt-4 scroll-mt-20"
+        aria-labelledby="certification-heading"
+      >
+        <div className="border-b border-border pb-3 flex items-center justify-between gap-4">
+          <h2
+            id="certification-heading"
+            className="font-mono text-sm uppercase tracking-wider font-bold text-foreground"
+          >
+            {"// "}{text.certification.sectionTitle}
+          </h2>
+          <span className="font-mono text-xs text-text-muted">
+            {text.certification.examCode}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column: Earned Credential Card */}
+          <div className="lg:col-span-5 rounded-xs border border-border bg-surface p-5 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+              <span className="uppercase tracking-wider text-text-muted font-semibold">
+                MICROSOFT // AI-103
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-xs border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                {text.certification.statusBadge}
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xs border border-border bg-surface-muted">
+                  <Award className="h-4 w-4 text-foreground" aria-hidden="true" />
+                </div>
+                <div className="space-y-1 min-w-0">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-foreground leading-snug">
+                    {text.certification.credentialTitle}
+                  </h3>
+                  <p className="font-mono text-xs text-text-muted">
+                    {text.certification.examName}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm leading-relaxed text-text-secondary">
+              {text.certification.summary}
+            </p>
+
+            <dl className="grid grid-cols-2 gap-2 pt-3 border-t border-border font-mono">
+              {text.certification.meta.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xs border border-border bg-surface-card p-2.5 space-y-0.5"
+                >
+                  <dt className="text-[10px] uppercase tracking-wider text-text-muted">
+                    {item.label}
+                  </dt>
+                  <dd className="text-xs font-semibold text-foreground">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="pt-1">
+              <a
+                href={AI103_EXAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-foreground hover:text-accent transition-colors"
+              >
+                <span>{text.certification.officialLinkLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: What is Exam AI-103? */}
+          <div className="lg:col-span-7 rounded-xs border border-border bg-surface p-5 sm:p-6 space-y-5">
+            <div className="space-y-2">
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-foreground">
+                {text.certification.aboutTitle}
+              </h3>
+              <p className="text-xs sm:text-sm leading-relaxed text-text-secondary">
+                {text.certification.aboutBody}
+              </p>
+            </div>
+
+            <div className="space-y-3 pt-3 border-t border-border">
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                <span>{"// "}{text.certification.domainsTitle}</span>
+                <span>01 — 05</span>
+              </div>
+
+              <ul className="divide-y divide-border border border-border rounded-xs bg-surface-card">
+                {text.certification.domains.map((domain) => (
+                  <li
+                    key={domain.code}
+                    className="p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2"
+                  >
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-mono text-[11px] font-semibold text-text-muted shrink-0">
+                          [{domain.code}]
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold text-foreground">
+                          {domain.title}
+                        </span>
+                      </div>
+                      <p className="text-xs leading-relaxed text-text-secondary pl-0 sm:pl-8">
+                        {domain.detail}
+                      </p>
+                    </div>
+                    <span className="self-start shrink-0 rounded-xs border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground">
+                      {domain.weight}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Skills in Context */}
       <section className="space-y-6 pt-4" aria-label={text.skillsTitle}>

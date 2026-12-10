@@ -2,6 +2,23 @@ import type { Locale } from "./i18n/locales";
 
 interface TextSection { title: string; body: string }
 interface CareerEntry { period: string; title: string; context: string; bullets: string[] }
+interface CertificationDomain { code: string; title: string; weight: string; detail: string }
+interface CertificationContent {
+  heroBadge: string;
+  heroBadgeAriaLabel: string;
+  sectionTitle: string;
+  examCode: string;
+  statusBadge: string;
+  credentialTitle: string;
+  examName: string;
+  summary: string;
+  meta: { label: string; value: string }[];
+  aboutTitle: string;
+  aboutBody: string;
+  domainsTitle: string;
+  domains: CertificationDomain[];
+  officialLinkLabel: string;
+}
 interface PersonalContent {
   role: string; intro: string; location: string; experienceLabel: string; projectsLabel: string;
   aboutLabel: string; roadmapLabel: string; workTitle: string; workIntro: string; readCase: string;
@@ -17,11 +34,13 @@ interface PersonalContent {
   pocketRagQuery: { question: string; sourcesLabel: string; answer: string };
   agentWorkspaceDemo: { taskLabel: string; streamStatus: string; offlineProvider: string };
   featured: { title: string; summary: string; slug: string }[];
+  certification: CertificationContent;
 }
 
 export const PROFESSIONAL_CASE_PATH = "/experience/ai-review-platform";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/rodnorm/";
 export const GITHUB_URL = "https://github.com/Rodnorm";
+export const AI103_EXAM_URL = "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103";
 
 const content: Record<Locale, PersonalContent> = {
   "en": {
@@ -190,7 +209,59 @@ const content: Record<Locale, PersonalContent> = {
         "summary": "Streaming conversations, typed MCP tools and approval flows, with offline and Foundry adapters.",
         "slug": "agent-workspace"
       }
-    ]
+    ],
+    "certification": {
+      "heroBadge": "Microsoft Certified · AI-103",
+      "heroBadgeAriaLabel": "Jump to Microsoft AI-103 certification details",
+      "sectionTitle": "Certification",
+      "examCode": "EXAM AI-103",
+      "statusBadge": "Certified · 2026",
+      "credentialTitle": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+      "examName": "Exam AI-103: Developing AI Apps and Agents on Azure",
+      "summary": "Validates end-to-end engineering of generative AI applications, RAG pipelines, and autonomous agents in Python using Microsoft Foundry and Azure AI services.",
+      "meta": [
+        { "label": "Issuer", "value": "Microsoft" },
+        { "label": "Level", "value": "Associate" },
+        { "label": "Primary stack", "value": "Python · Microsoft Foundry" },
+        { "label": "Core focus", "value": "GenAI, RAG & Agents" }
+      ],
+      "aboutTitle": "What is Exam AI-103?",
+      "aboutBody": "AI-103 is Microsoft’s associate-level engineering certification exam—the modern successor to AI-102—centered on Microsoft Foundry and agentic workflows. Rather than testing isolated theory, it evaluates practical architecture and Python implementation decisions across generative AI, RAG grounding, multi-step AI agents with tools and MCP, responsible AI guardrails, and multimodal extraction.",
+      "domainsTitle": "Skills measured",
+      "domains": [
+        {
+          "code": "01",
+          "title": "Generative AI & agentic solutions",
+          "weight": "30–35%",
+          "detail": "Microsoft Foundry SDK, RAG pipelines, AI agents, tool calling, and MCP orchestration."
+        },
+        {
+          "code": "02",
+          "title": "Plan & manage Azure AI solutions",
+          "weight": "25–30%",
+          "detail": "Model selection, deployment sizing, security, monitoring, CI/CD, and content safety."
+        },
+        {
+          "code": "03",
+          "title": "Computer vision solutions",
+          "weight": "10–15%",
+          "detail": "Image and video analysis and multimodal vision integration."
+        },
+        {
+          "code": "04",
+          "title": "Text analysis solutions",
+          "weight": "10–15%",
+          "detail": "Language understanding, entity recognition, sentiment, and PII detection."
+        },
+        {
+          "code": "05",
+          "title": "Information extraction solutions",
+          "weight": "10–15%",
+          "detail": "Structured data extraction from documents, forms, and unstructured content."
+        }
+      ],
+      "officialLinkLabel": "Official exam guide (Microsoft Learn)"
+    }
   },
   "pt": {
     "role": "Engenheiro de Software Sênior — Frontend & IA Aplicada",
@@ -358,7 +429,59 @@ const content: Record<Locale, PersonalContent> = {
         "summary": "Conversas com streaming, ferramentas MCP tipadas e aprovação humana, com adaptadores offline e Foundry.",
         "slug": "agent-workspace"
       }
-    ]
+    ],
+    "certification": {
+      "heroBadge": "Microsoft Certified · AI-103",
+      "heroBadgeAriaLabel": "Ir para detalhes da certificação Microsoft AI-103",
+      "sectionTitle": "Certificação",
+      "examCode": "EXAME AI-103",
+      "statusBadge": "Certificado · 2026",
+      "credentialTitle": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+      "examName": "Exame AI-103: Developing AI Apps and Agents on Azure",
+      "summary": "Valida a engenharia ponta a ponta de aplicações de IA generativa, pipelines RAG e agentes autônomos em Python usando Microsoft Foundry e serviços Azure AI.",
+      "meta": [
+        { "label": "Emissor", "value": "Microsoft" },
+        { "label": "Nível", "value": "Associate" },
+        { "label": "Stack principal", "value": "Python · Microsoft Foundry" },
+        { "label": "Foco central", "value": "IA Gen, RAG & Agentes" }
+      ],
+      "aboutTitle": "O que é o exame AI-103?",
+      "aboutBody": "O AI-103 é o exame de certificação de nível Associate da Microsoft — sucessor moderno do AI-102 — centrado no Microsoft Foundry e em fluxos agênticos. Em vez de cobrar teoria isolada, a prova avalia decisões práticas de arquitetura e implementação em Python envolvendo IA generativa, RAG, agentes de IA com ferramentas e MCP, segurança e IA responsável, além de extração multimodal.",
+      "domainsTitle": "Competências avaliadas",
+      "domains": [
+        {
+          "code": "01",
+          "title": "IA generativa e soluções agênticas",
+          "weight": "30–35%",
+          "detail": "SDK do Microsoft Foundry, pipelines RAG, agentes de IA, uso de ferramentas e orquestração MCP."
+        },
+        {
+          "code": "02",
+          "title": "Planejamento e gestão de soluções Azure AI",
+          "weight": "25–30%",
+          "detail": "Seleção de modelos, dimensionamento, segurança, monitoramento, CI/CD e content safety."
+        },
+        {
+          "code": "03",
+          "title": "Soluções de visão computacional",
+          "weight": "10–15%",
+          "detail": "Análise de imagens e vídeo e integração multimodal de visão."
+        },
+        {
+          "code": "04",
+          "title": "Soluções de análise de texto",
+          "weight": "10–15%",
+          "detail": "Compreensão de linguagem, reconhecimento de entidades, sentimento e detecção de PII."
+        },
+        {
+          "code": "05",
+          "title": "Soluções de extração de informações",
+          "weight": "10–15%",
+          "detail": "Extração estruturada de dados a partir de documentos, formulários e conteúdo não estruturado."
+        }
+      ],
+      "officialLinkLabel": "Guia oficial do exame (Microsoft Learn)"
+    }
   },
   "de": {
     "role": "Senior Software Engineer — Frontend & angewandte KI",
@@ -526,7 +649,59 @@ const content: Record<Locale, PersonalContent> = {
         "summary": "Streaming-Konversationen, typisierte MCP-Tools und Freigaben mit Offline- und Foundry-Adaptern.",
         "slug": "agent-workspace"
       }
-    ]
+    ],
+    "certification": {
+      "heroBadge": "Microsoft Certified · AI-103",
+      "heroBadgeAriaLabel": "Zu den Details der Microsoft AI-103 Zertifizierung springen",
+      "sectionTitle": "Zertifizierung",
+      "examCode": "PRÜFUNG AI-103",
+      "statusBadge": "Zertifiziert · 2026",
+      "credentialTitle": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+      "examName": "Prüfung AI-103: Developing AI Apps and Agents on Azure",
+      "summary": "Bestätigt die durchgängige Entwicklung generativer KI-Anwendungen, RAG-Pipelines und autonomer Agenten in Python mit Microsoft Foundry und Azure-KI-Diensten.",
+      "meta": [
+        { "label": "Aussteller", "value": "Microsoft" },
+        { "label": "Stufe", "value": "Associate" },
+        { "label": "Haupt-Stack", "value": "Python · Microsoft Foundry" },
+        { "label": "Schwerpunkt", "value": "GenAI, RAG & Agenten" }
+      ],
+      "aboutTitle": "Was ist die Prüfung AI-103?",
+      "aboutBody": "AI-103 ist die Associate-Zertifizierungsprüfung von Microsoft — der moderne Nachfolger von AI-102 — mit Fokus auf Microsoft Foundry und agentische Workflows. Statt isolierter Theorie prüft sie praxisnahe Architektur- und Python-Umsetzungsentscheidungen in den Bereichen generative KI, RAG, KI-Agenten mit Tools und MCP, Responsible-AI-Schutzmaßnahmen sowie multimodale Extraktion.",
+      "domainsTitle": "Geprüfte Kompetenzbereiche",
+      "domains": [
+        {
+          "code": "01",
+          "title": "Generative KI & agentische Lösungen",
+          "weight": "30–35%",
+          "detail": "Microsoft Foundry SDK, RAG-Pipelines, KI-Agenten, Tool-Aufrufe und MCP-Orchestrierung."
+        },
+        {
+          "code": "02",
+          "title": "Planung & Betrieb von Azure-KI-Lösungen",
+          "weight": "25–30%",
+          "detail": "Modellauswahl, Skalierung, Sicherheit, Monitoring, CI/CD und Content Safety."
+        },
+        {
+          "code": "03",
+          "title": "Computer-Vision-Lösungen",
+          "weight": "10–15%",
+          "detail": "Bild- und Videoanalyse sowie multimodale Vision-Integration."
+        },
+        {
+          "code": "04",
+          "title": "Textanalyse-Lösungen",
+          "weight": "10–15%",
+          "detail": "Sprachverständnis, Entitätserkennung, Sentiment-Analyse und PII-Erkennung."
+        },
+        {
+          "code": "05",
+          "title": "Informationsextraktion",
+          "weight": "10–15%",
+          "detail": "Strukturierte Datenextraktion aus Dokumenten, Formularen und unstrukturierten Inhalten."
+        }
+      ],
+      "officialLinkLabel": "Offizieller Prüfungsleitfaden (Microsoft Learn)"
+    }
   }
 };
 
